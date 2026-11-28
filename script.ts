@@ -6,8 +6,13 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  const user = await prisma.user.create({ data: { name: "Ángel" } });
-  console.log(user);
+  const user = await prisma.user.create({
+    data: {
+      name: "Valeria",
+      email: "valeria@test.com",
+      age: 22,
+    },
+  });
 }
 
 main()
