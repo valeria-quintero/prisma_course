@@ -7,23 +7,38 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   await prisma.user.deleteMany();
-  const user = await prisma.user.create({
-    data: {
-      name: "Valeria",
-      email: "valeria@test.com",
-      age: 22,
-      userPreference: {
-        create: {
-          emailUpdates: true,
+  await prisma.userPreference.deleteMany();
+
+  const users = await prisma.$transaction([
+    prisma.user.create({
+      data: {
+        name: "Valeria",
+        email: "valeria@test.com",
+        age: 22,
+        userPreference: {
+          create: {
+            emailUpdates: true,
+          },
         },
       },
-    },
-    include: {
-      userPreference: true,
-    },
-  });
+      include: { userPreference: true },
+    }),
+    prisma.user.create({
+      data: {
+        name: "Melissa",
+        email: "melissa@test.com",
+        age: 21,
+        userPreference: {
+          create: {
+            emailUpdates: true,
+          },
+        },
+      },
+      include: { userPreference: true },
+    }),
+  ]);
 
-  console.log(user);
+  console.log(users);
 }
 
 main()
