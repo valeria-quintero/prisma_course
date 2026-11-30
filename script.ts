@@ -6,9 +6,9 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  const users = await prisma.user.findUnique({
+  const users = await prisma.user.findFirst({
     where: {
-      email: "valeria@test.com",
+      name: "Melissa",
     },
   });
 
